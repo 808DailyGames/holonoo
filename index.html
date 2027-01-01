@@ -203,6 +203,7 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
 .run-history-meta b{font:8px 'Press Start 2P',monospace;color:#65d7d0;}
 .run-history-card.miss{border-color:#667c88;background:#132736;}
 .run-history-card.miss .run-history-meta b{color:#a4b4bc;}
+.games-hub-link{display:inline-block;color:#65d7d0;text-decoration:none;font-size:8px;letter-spacing:1px;border-bottom:1px solid #3b7583;padding-bottom:2px;margin-bottom:4px}.games-hub-link:hover{color:#f0bd63}
 .run-history-community{grid-column:1/-1;margin-top:7px;padding-top:7px;border-top:1px solid #28536a;color:#9fe2d5;font-size:7px;line-height:1.55;letter-spacing:.1px;min-height:23px;}
 .run-history-community.muted{color:#8199a5;}
 .suggest-answer-button{display:none;margin-top:8px;background:#65d7d0;color:#06202a;border:1px solid #9ce8de;width:100%;font-size:9px;}
@@ -350,7 +351,7 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
 <main id="gameMain" class="hidden">
 <header>
  <div><div class="logo">HOLONO'O</div><div class="subbrand">OʻAHU · DA LONG RUN</div></div>
- <div class="tag">DA RUN<br><span id="headerQuestion">Q01 / 07</span></div>
+ <div class="tag"><a class="games-hub-link" href="./games/" aria-label="Visit 808 Daily Games">808 DAILY GAMES ↗</a><br>DA RUN<br><span id="headerQuestion">Q01 / 07</span></div>
 </header>
 <section class="hud">
  <div class="hudbox distance"><div class="hudlabel">HOW FAR YOU GO</div><div class="hudvalue" id="distanceHud">0.0 mi</div></div>
@@ -853,7 +854,7 @@ const QUESTION_META=Object.freeze({
  6:Object.freeze({emoji:"🎓",label:"Da High Schools",color:"#a78bfa"}),
  7:Object.freeze({emoji:"🥾",label:"Da Hiking Trails",color:"#ff7ea8"})
 });
-window.HOLONOO_SHARE_META=Object.freeze({siteUrl:"https://jokazoo.github.io/holonoo/",rarities:RARITY_META,questions:QUESTION_META,version:"v41-pidgin"});
+window.HOLONOO_SHARE_META=Object.freeze({siteUrl:"https://jokazoo.github.io/holonoo/",rarities:RARITY_META,questions:QUESTION_META,version:"v43-community"});
 const AVAILABLE_QUESTIONS=Object.keys(BANKS).map(Number).sort((a,b)=>a-b);
 const ANSWER_ARCHIVE=AVAILABLE_QUESTIONS.flatMap(question=>BANKS[question].map(item=>({
  ...item,question,questionLabel:(QUESTION_CONFIG[question].category.split("·")[1]||QUESTION_CONFIG[question].category).trim()
