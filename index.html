@@ -777,6 +777,7 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
  </section>
  <div class="final-actions">
   <button id="shareResultsButton" type="button">SHARE YO RESULTS</button>
+  <button id="copyResultsButton" type="button">COPY FULL RESULTS</button>
   <a class="final-play-link" href="https://jokazoo.github.io/holonoo/" target="_blank" rel="noopener">PLAY DA GAME ↗</a>
   <button id="restartButton" type="button">RUN IT BACK</button>
  </div>
@@ -1251,31 +1252,55 @@ function buildShareResultsText(){
  return `HOLONOʻO 🦐\n${totalPoints} / ${MAX_POINTS}\n\n${lines.join('')}\n\nPlay da game: ${site}`;
 }
 async function copyShareText(text){
- if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return;}
- const field=document.createElement('textarea');field.value=text;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();
- const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('Clipboard copy was not available');
+ // Clipboard API first; fall back to a selectable textarea when permissions fail.
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  try{await navigator.clipboard.writeText(text);return;}catch(clipboardError){/* try legacy copy below */}
+ }
+ const field=document.createElement('textarea');
+ field.value=text;field.setAttribute('readonly','');
+ field.style.position='fixed';field.style.left='-9999px';field.style.top='0';
+ field.style.width='1px';field.style.height='1px';field.style.fontSize='16px';
+ document.body.appendChild(field);field.focus({preventScroll:true});field.select();
+ field.setSelectionRange(0,field.value.length);
+ let ok=false;
+ try{ok=document.execCommand('copy');}finally{field.remove();}
+ if(!ok)throw new Error('Clipboard copy was not available');
 }
 async function shareResults(){
  const text=buildShareResultsText();
- const site=window.HOLONOO_SHARE_META?.siteUrl||'https://jokazoo.github.io/holonoo/';
  const feedback=$('shareFeedback');const button=$('shareResultsButton');
  try{
   if(typeof navigator.share==='function'){
-   await navigator.share({title:'HOLONOʻO Da Results',text,url:site});
-   feedback.textContent='SHARE MENU OPENED';
+   // Do NOT send a separate url field: the link is already part of the full text.
+   await navigator.share({title:'HOLONOʻO Da Results',text});
+   feedback.textContent='DA RESULTS READY FO SHARE';
   }else{
-   await copyShareText(text);feedback.textContent='DA RESULTS COPIED — READY FO PASTE';
+   await copyShareText(text);feedback.textContent='FULL RESULTS COPIED — READY FO PASTE';
   }
  }catch(error){
   if(error&&error.name==='AbortError')return;
-  try{await copyShareText(text);feedback.textContent='DA RESULTS COPIED — READY FO PASTE';}
+  try{await copyShareText(text);feedback.textContent='FULL RESULTS COPIED — READY FO PASTE';}
   catch(copyError){feedback.textContent='SHARING NO WORK IN DIS BROWSER';}
  }
- button.textContent=feedback.textContent.startsWith('DA RESULTS COPIED')?'COPIED!':'SHARE YO RESULTS';
+ button.textContent=feedback.textContent.includes('COPIED')?'COPIED!':'SHARE YO RESULTS';
  window.setTimeout(()=>{button.textContent='SHARE YO RESULTS';},2400);
+}
+async function copyFullResults(){
+ const text=buildShareResultsText();
+ const feedback=$('shareFeedback');const button=$('copyResultsButton');
+ try{
+  await copyShareText(text);
+  feedback.textContent='FULL RESULTS COPIED — READY FO PASTE';
+  button.textContent='COPIED!';
+ }catch(error){
+  feedback.textContent='COULDNʻT COPY — TRY SHARE BUTTON';
+  button.textContent='COPY FULL RESULTS';
+ }
+ window.setTimeout(()=>{button.textContent='COPY FULL RESULTS';},2400);
 }
 
 $('shareResultsButton').addEventListener('click',shareResults);
+$('copyResultsButton').addEventListener('click',copyFullResults);
 setupAnswerArchive();
 setRoute(0);
 // The first question and its 30-second timer begin after the short launch animation.
@@ -1306,6 +1331,7 @@ $("startButton").addEventListener("click",()=>{
 .final-actions{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
 .final-actions button,.final-play-link{min-width:min(210px,100%);padding:13px 16px;font:bold 9px 'Space Mono',monospace;letter-spacing:1px;text-align:center;text-decoration:none;border:1px solid #4e7887;box-shadow:4px 4px #07121b}
 .final-actions #shareResultsButton{background:#65d7cc;color:#08212c}
+.final-actions #copyResultsButton{background:#17394e;color:#dceee9}
 .final-actions #restartButton{background:#ff6f9e;color:#1a1020}
 .final-play-link{background:#17394e;color:#dceee9;display:inline-block}
 .share-feedback{min-height:14px;margin-top:8px;text-align:center;color:#83d8cf;font:8px 'Space Mono',monospace;letter-spacing:.6px}
