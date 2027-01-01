@@ -203,6 +203,19 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
 .run-history-meta b{font:8px 'Press Start 2P',monospace;color:#65d7d0;}
 .run-history-card.miss{border-color:#667c88;background:#132736;}
 .run-history-card.miss .run-history-meta b{color:#a4b4bc;}
+.run-history-community{grid-column:1/-1;margin-top:7px;padding-top:7px;border-top:1px solid #28536a;color:#9fe2d5;font-size:7px;line-height:1.55;letter-spacing:.1px;min-height:23px;}
+.run-history-community.muted{color:#8199a5;}
+.suggest-answer-button{display:none;margin-top:8px;background:#65d7d0;color:#06202a;border:1px solid #9ce8de;width:100%;font-size:9px;}
+.question-suggestion{margin-top:16px;border:1px solid #28536a;background:#0b2033;padding:14px;}
+.question-suggestion h2{font:10px 'Press Start 2P',monospace;color:#c5f4e9;margin:0 0 8px;}
+.question-suggestion p{font-size:8px;line-height:1.7;color:#9ebdc7;margin:0 0 12px;}
+.question-suggestion form{display:grid;gap:8px;}
+.question-suggestion input,.question-suggestion textarea{width:100%;min-width:0;border:1px solid #3b6d80;background:#061827;color:#e8f2ed;padding:10px;font:10px 'Space Mono',monospace;border-radius:2px;}
+.question-suggestion textarea{min-height:76px;resize:vertical;}
+.question-suggestion button{background:#65d7d0;color:#06202a;}
+.question-suggestion-status{font-size:8px;line-height:1.5;color:#9fe2d5;margin-top:8px;min-height:12px;}
+@media(max-width:720px){.run-history-community{font-size:7px;}}
+
 .archive-controls{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:7px;margin:12px 0 9px;}
 .archive-controls input,.archive-controls select{min-width:0;width:100%;border:1px solid #3b6d80;background:#061827;color:#e8f2ed;padding:10px 11px;font:10px 'Space Mono',monospace;border-radius:2px;}
 .archive-controls input:focus,.archive-controls select:focus{outline:2px solid #65d7d0;outline-offset:1px;}
@@ -606,6 +619,7 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
   </div>
   <div class="correction" id="correction" aria-live="polite"></div>
   <div class="status" id="status">Hit ENTER fo check your spelling. Autocorrect only show up after you press ENTER.</div>
+  <button class="suggest-answer-button" id="suggestAnswerButton" type="button">SUGGEST DIS ANSWER</button>
  </form>
 </section>
 <section class="points-board">
@@ -781,6 +795,17 @@ footer{text-align:center;color:#7194a5;font-size:8px;margin-top:11px}
   <a class="final-play-link" href="https://jokazoo.github.io/holonoo/" target="_blank" rel="noopener">PLAY DA GAME ↗</a>
   <button id="restartButton" type="button">RUN IT BACK</button>
  </div>
+ <section class="question-suggestion" aria-labelledby="questionSuggestionHeading">
+  <h2 id="questionSuggestionHeading">GOT ONE QUESTION IDEA?</h2>
+  <p>Send in one Hawaiʻi trivia question idea. No need put yo name or email. We check every suggestion before it goes in da game.</p>
+  <form id="questionSuggestionForm">
+   <input id="questionSuggestionText" type="text" maxlength="240" required placeholder="Your question idea..." aria-label="Your question idea">
+   <textarea id="questionSuggestionRationale" maxlength="1000" placeholder="Why would dis be one good question? Any answer ideas? (optional)" aria-label="Why this is a good question"></textarea>
+   <input id="questionSuggestionSource" type="url" maxlength="500" placeholder="Source link (optional)" aria-label="Source link">
+   <button type="submit">SEND IN QUESTION IDEA</button>
+  </form>
+  <div class="question-suggestion-status" id="questionSuggestionStatus" aria-live="polite"></div>
+ </section>
  <div class="share-feedback" id="shareFeedback" aria-live="polite"></div>
 </section>
 
@@ -863,6 +888,158 @@ function editDistance(a,b){
 }
 let chosen=null, awaitingConfirm=false, originalTyped="", runStarted=false, runComplete=false, totalPoints=0;
 const runResults=[];
+
+const COMMUNITY_SUPABASE_URL="https://lybizivlsldjectxhjjw.supabase.co";
+const COMMUNITY_PUBLISHABLE_KEY="sb_publishable_wkjyTLTXyEE_nwMq2xco9g_Zo5xlhjK";
+const COMMUNITY_QUESTION_KEYS=Object.freeze({
+ 1:"hawaii-islands-islets-atolls",
+ 2:"waikiki-streets-roads",
+ 3:"hawaii-populated-places",
+ 4:"hawaii-named-waterfalls",
+ 5:"hawaii-named-summits",
+ 6:"hawaii-high-schools",
+ 7:"hawaii-hiking-trails-k-m"
+});
+const communityPendingWrites=[];
+const communityOwnAnswerByQuestion=new Map();
+let communityPlayerId=null;
+function getCommunityPlayerId(){
+ if(communityPlayerId)return communityPlayerId;
+ const storageKey="holonoo_community_player_v1";
+ try{
+  const saved=localStorage.getItem(storageKey);
+  if(saved&&/^[0-9a-f-]{36}$/i.test(saved)){communityPlayerId=saved;return saved;}
+ }catch(_){}
+ let created;
+ if(window.crypto&&typeof window.crypto.randomUUID==="function")created=window.crypto.randomUUID();
+ else created="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(ch){const r=Math.random()*16|0;return (ch==="x"?r:(r&3|8)).toString(16);});
+ communityPlayerId=created;
+ try{localStorage.setItem(storageKey,created);}catch(_){}
+ return created;
+}
+function getCommunityQuestionKey(question){
+ return COMMUNITY_QUESTION_KEYS[Number(question)]||("holonoo-question-"+String(question));
+}
+function getCommunityAnswerKey(canonical){
+ return normalize(String(canonical||"")).replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"unknown-answer";
+}
+function communityApiHeaders(extra){
+ return Object.assign({"apikey":COMMUNITY_PUBLISHABLE_KEY,"Content-Type":"application/json"},extra||{});
+}
+async function recordCommunityAnswer(result){
+ if(!result||!result.canonical)return false;
+ const questionKey=result.communityQuestionKey||getCommunityQuestionKey(result.question);
+ const answerKey=result.communityAnswerKey||getCommunityAnswerKey(result.canonical);
+ try{
+  const response=await fetch(COMMUNITY_SUPABASE_URL+"/rest/v1/rpc/submit_community_answer",{
+   method:"POST",
+   headers:communityApiHeaders(),
+   body:JSON.stringify({p_question_key:questionKey,p_answer_key:answerKey,p_player_id:getCommunityPlayerId()})
+  });
+  if(!response.ok)throw new Error("Community submission failed: "+response.status);
+  communityOwnAnswerByQuestion.set(questionKey,answerKey);
+  return true;
+ }catch(error){
+  console.warn("HOLONOʻO community submission unavailable.",error);
+  return false;
+ }
+}
+async function loadCommunityStats(){
+ const cards=Array.from(document.querySelectorAll(".run-history-community[data-community-question]"));
+ if(!cards.length)return;
+ await Promise.allSettled(communityPendingWrites);
+ const questionKeys=Array.from(new Set(cards.map(card=>card.dataset.communityQuestion)));
+ const params=new URLSearchParams();
+ params.set("select","question_key,answer_key,player_count");
+ params.set("question_key","in.("+questionKeys.join(",")+")");
+ try{
+  const response=await fetch(COMMUNITY_SUPABASE_URL+"/rest/v1/community_answer_stats?"+params.toString(),{
+   method:"GET",headers:{"apikey":COMMUNITY_PUBLISHABLE_KEY,"Accept":"application/json"}
+  });
+  if(!response.ok)throw new Error("Community stats unavailable: "+response.status);
+  const rows=await response.json();
+  const counts=new Map(rows.map(row=>[row.question_key+"|"+row.answer_key,Number(row.player_count)||0]));
+  cards.forEach(card=>{
+   const questionKey=card.dataset.communityQuestion;
+   const answerKey=card.dataset.communityAnswer;
+   const canonical=card.dataset.communityName||"";
+   const total=counts.get(questionKey+"|"+answerKey)||0;
+   const isOwnIncluded=communityOwnAnswerByQuestion.get(questionKey)===answerKey;
+   const others=Math.max(0,total-(isOwnIncluded?1:0));
+   if(isOwnIncluded&&others===0){
+    card.textContent="You the first one! Nobody else said "+canonical+" yet.";
+   }else if(others===1){
+    card.textContent="1 other player said "+canonical+".";
+   }else{
+    card.textContent=others.toLocaleString()+" others said "+canonical+".";
+   }
+  });
+ }catch(error){
+  console.warn("HOLONOʻO community stats unavailable.",error);
+  cards.forEach(card=>{card.textContent="Community tally not available right now.";});
+ }
+}
+async function sendCommunitySuggestion(path,payload){
+ const response=await fetch(COMMUNITY_SUPABASE_URL+"/rest/v1/"+path,{
+  method:"POST",
+  headers:communityApiHeaders({"Prefer":"return=minimal"}),
+  body:JSON.stringify(payload)
+ });
+ if(!response.ok){
+  const detail=await response.text().catch(()=> "");
+  throw new Error("Suggestion could not be sent ("+response.status+"). "+detail.slice(0,180));
+ }
+ return true;
+}
+async function submitCurrentAnswerSuggestion(){
+ const value=$("entry").value.trim();
+ const button=$("suggestAnswerButton");
+ if(value.length<2||value.length>120){
+  $("status").textContent="Need one answer between 2 and 120 characters.";
+  return;
+ }
+ button.disabled=true;
+ button.textContent="SENDING...";
+ try{
+  await sendCommunitySuggestion("community_answer_suggestions",{
+   question_key:getCommunityQuestionKey(currentQuestion),
+   player_id:getCommunityPlayerId(),
+   suggested_answer:value,
+   notes:null
+  });
+  button.textContent="SUGGESTION SENT";
+  $("status").textContent="Mahalo! We sent dat answer in fo review.";
+ }catch(error){
+  console.warn(error);
+  button.disabled=false;
+  button.textContent="TRY SUGGESTING AGAIN";
+  $("status").textContent="Could not send dat suggestion right now. Try again later.";
+ }
+}
+async function submitQuestionSuggestion(event){
+ event.preventDefault();
+ const question=$("questionSuggestionText").value.trim();
+ const rationale=$("questionSuggestionRationale").value.trim();
+ const source=$("questionSuggestionSource").value.trim();
+ const status=$("questionSuggestionStatus");
+ if(question.length<8){status.textContent="Add a little more detail to yo question idea.";return;}
+ status.textContent="SENDING...";
+ try{
+  await sendCommunitySuggestion("community_question_suggestions",{
+   player_id:getCommunityPlayerId(),
+   question_text:question,
+   rationale:rationale||null,
+   answer_ideas:[],
+   source_url:source||null
+  });
+  $("questionSuggestionForm").reset();
+  status.textContent="Mahalo! Your question idea is in da review pile.";
+ }catch(error){
+  console.warn(error);
+  status.textContent="Could not send dat idea right now. Try again later.";
+ }
+}
+
 let activeArchiveTier="all";
 
 const QUESTION_TIME_LIMIT=30;
@@ -1010,12 +1187,13 @@ function showCorrection(item){
 }
 function checkAnswer(){
  const v=$("entry").value.trim();if(!v){$("status").textContent="Type one answer first, den hit ENTER.";return;}
- if(awaitingConfirm&&chosen){submitAnswer(chosen);return;}
+ if(awaitingConfirm&&chosen){$("suggestAnswerButton").style.display="none";submitAnswer(chosen);return;}
  const exact=exactMatch(v);
- if(exact){if(normalize(v)===normalize(exact.canonical)){submitAnswer(exact);return;}originalTyped=v;chosen=exact;awaitingConfirm=true;showCorrection(exact);return;}
+ if(exact){$("suggestAnswerButton").style.display="none";if(normalize(v)===normalize(exact.canonical)){submitAnswer(exact);return;}originalTyped=v;chosen=exact;awaitingConfirm=true;showCorrection(exact);return;}
  const close=closeMatch(v);
- if(close){originalTyped=v;chosen=close;awaitingConfirm=true;showCorrection(close);return;}
+ if(close){$("suggestAnswerButton").style.display="none";originalTyped=v;chosen=close;awaitingConfirm=true;showCorrection(close);return;}
  $("correction").style.display="none";$("status").textContent="No close match yet. Check da spelling or try one different answer fo dis question.";
+ $("suggestAnswerButton").style.display="inline-block";
 }
 const ROUTE_SCENES=[
  {p:0, town:"WAIʻANAE", detail:"PŌKAʻĪ BAY · KŪʻĪLIOLOA POINT"},
@@ -1059,23 +1237,33 @@ function renderRunSummary(){
  const percent=MAX_POINTS?totalPoints/MAX_POINTS*100:0;
  const miles=totalPoints*MILES_PER_POINT;
  $("finalScore").textContent=String(totalPoints);
- $("finalScoreMax").textContent=`OUTTA ${MAX_POINTS} POINTS`;
- $("finalScoreCaption").textContent=`${percent.toFixed(1)}% of da points you coulda score · ${miles.toFixed(1)} game miles`;
- $("finalScoreFill").style.width=`${Math.max(0,Math.min(100,percent))}%`;
+ $("finalScoreMax").textContent="OUTTA "+MAX_POINTS+" POINTS";
+ $("finalScoreCaption").textContent=percent.toFixed(1)+"% of da points you coulda score · "+miles.toFixed(1)+" game miles";
+ $("finalScoreFill").style.width=Math.max(0,Math.min(100,percent))+"%";
  $("finalScoreTrack").setAttribute("aria-valuemax",String(MAX_POINTS));
  $("finalScoreTrack").setAttribute("aria-valuenow",String(totalPoints));
- $("finalBest").textContent=best?`${best.points} PTS`:"—";
- $("finalMiles").textContent=`${miles.toFixed(1)} mi`;
+ $("finalBest").textContent=best?best.points+" PTS":"—";
+ $("finalMiles").textContent=miles.toFixed(1)+" mi";
  $("runHistory").innerHTML=runResults.map(result=>{
   const config=QUESTION_CONFIG[result.question]||{};
-  const category=(config.category||`Q${result.question}`).split("·")[1]||"";
+  const category=(config.category||("Q"+result.question)).split("·")[1]||"";
   const missed=!!result.timedOut||!result.canonical;
   const tierName=missed?"Miss":String(result.tier||"Miss");
   const tierMeta=RARITY_META[tierName]||RARITY_META.Miss;
   const questionMeta=QUESTION_META[result.question]||{emoji:"❔"};
   const accent=tierMeta.color;
-  return `<article class="run-history-card${missed?" miss":""}" data-share-question="${result.question}" data-share-rarity="${tierName}" style="--history-accent:${accent}"><div class="run-history-q">${questionMeta.emoji} Q${String(result.question).padStart(2,"0")} · ${esc(category.trim())}</div><div class="run-history-answer">${missed?"NO ANSWER":esc(result.canonical)}</div><div class="run-history-meta"><span>${tierMeta.emoji} ${tierName.toUpperCase()}</span><b>+${result.points}</b></div></article>`;
- }).join("")||`<div class="archive-empty">No answers get recorded yet.</div>`;
+  const questionKey=getCommunityQuestionKey(result.question);
+  const answerKey=missed?"":getCommunityAnswerKey(result.canonical);
+  const communityLine=missed
+   ?'<div class="run-history-community muted">No answer to tally dis time.</div>'
+   :'<div class="run-history-community" data-community-question="'+questionKey+'" data-community-answer="'+answerKey+'" data-community-name="'+esc(result.canonical)+'">CHECKIN’ COMMUNITY ANSWERS…</div>';
+  return '<article class="run-history-card'+(missed?" miss":"")+'" data-share-question="'+result.question+'" data-share-rarity="'+tierName+'" style="--history-accent:'+accent+'">'+
+   '<div class="run-history-q">'+questionMeta.emoji+' Q'+String(result.question).padStart(2,"0")+' · '+esc(category.trim())+'</div>'+
+   '<div class="run-history-answer">'+(missed?"NO ANSWER":esc(result.canonical))+'</div>'+
+   '<div class="run-history-meta"><span>'+tierMeta.emoji+' '+tierName.toUpperCase()+'</span><b>+'+result.points+'</b></div>'+
+   communityLine+
+   '</article>';
+ }).join("")||'<div class="archive-empty">No answers get recorded yet.</div>';
 }
 function getArchiveAliases(item){
  return [...new Set([...(item.aliases||[]),...(item.preferred_aliases||[])].filter(Boolean))];
@@ -1161,6 +1349,7 @@ function showFinalResults(){
  document.querySelector(".subbrand").textContent="HAWAIʻI · YO FINAL RESULTS";
  $("headerQuestion").textContent="ALL PAU";
  renderRunSummary();
+ loadCommunityStats();
  renderAnswerArchive();
 }
 function restoreRunView(){
@@ -1174,7 +1363,10 @@ function restoreRunView(){
 function submitAnswer(item, options={}){
  if(runStarted||runComplete)return;stopQuestionTimer();runStarted=true;chosen=item;$("entry").disabled=true;$("dive").disabled=true;
  totalPoints+=item.points;
- runResults.push({question:currentQuestion,canonical:item.canonical||"",points:Number(item.points)||0,tier:item.tier||"Miss",timedOut:!!options.timedOut,autoSubmitted:!!options.autoSubmitted});
+ const resultRecord={question:currentQuestion,canonical:item.canonical||"",points:Number(item.points)||0,tier:item.tier||"Miss",timedOut:!!options.timedOut,autoSubmitted:!!options.autoSubmitted,communityQuestionKey:getCommunityQuestionKey(currentQuestion),communityAnswerKey:item.canonical?getCommunityAnswerKey(item.canonical):""};
+ runResults.push(resultRecord);
+ if(resultRecord.canonical)communityPendingWrites.push(recordCommunityAnswer(resultRecord));
+ $("suggestAnswerButton").style.display="none";
  const awardMiles=item.points*MILES_PER_POINT;const progress=totalPoints/MAX_POINTS;
  $("toastPoints").textContent="+"+item.points+" PTS";$("toastDistance").textContent=awardMiles.toFixed(2)+" game miles fo da run";
  $("travelToast").classList.add("show");$("status").textContent=options.timedOut?"Time pau! No answer went in.":options.autoSubmitted?"Time pau! We sent in yo answer automatically.":"Locked in! Your points move da runner farther along da route.";
@@ -1217,6 +1409,7 @@ function prepareQuestion(number){
  restoreRunView();
  $("resultPanel").classList.add("hidden");$("questionPanel").classList.remove("hidden");
  $("entry").disabled=false;$("dive").disabled=false;
+ $("suggestAnswerButton").style.display="none";$("suggestAnswerButton").disabled=false;$("suggestAnswerButton").textContent="SUGGEST DIS ANSWER";
  $("correction").style.display="none";$("correction").textContent="";$("dive").textContent="CHECK UM";
  selectQuestion(number);setRoute(totalPoints);startQuestionTimer();$("entry").focus();
 }
@@ -1233,7 +1426,9 @@ function restartRun(){
  prepareQuestion(AVAILABLE_QUESTIONS[0]);
 }
 $("answerForm").addEventListener("submit",e=>{e.preventDefault();checkAnswer();});
-$("entry").addEventListener("input",()=>{if(awaitingConfirm)clearCorrection();$("status").textContent="Autocorrect no show while you typing. Hit ENTER fo check your spelling.";});
+$("entry").addEventListener("input",()=>{if(awaitingConfirm)clearCorrection();$("suggestAnswerButton").style.display="none";$("suggestAnswerButton").disabled=false;$("suggestAnswerButton").textContent="SUGGEST DIS ANSWER";$("status").textContent="Autocorrect no show while you typing. Hit ENTER fo check your spelling.";});
+$("suggestAnswerButton").addEventListener("click",submitCurrentAnswerSuggestion);
+$("questionSuggestionForm").addEventListener("submit",submitQuestionSuggestion);
 $("resultAction").addEventListener("click",()=>{
  if(runComplete){restartRun();return;}
  const next=AVAILABLE_QUESTIONS[AVAILABLE_QUESTIONS.indexOf(currentQuestion)+1];
