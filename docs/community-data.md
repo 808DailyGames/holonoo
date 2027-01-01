@@ -20,7 +20,7 @@ RLS is enabled on all four public tables. The public submission RPC is `submit_c
 
 ## Anonymous player identity
 
-The browser stores a random UUID in local storage under `holonoo_community_player_v1`. No name, email, or profile is required. Clearing site data or using another browser/device creates a new ID. These are casual community estimates, not verified real-world unique-person counts; a determined visitor can spoof IDs. This system is deliberately not used for rankings, prizes, or anything security-sensitive.
+The browser stores a random UUID in local storage under `808dailygames_community_player_v1`. No name, email, or profile is required. Clearing site data or using another browser/device creates a new ID. These are casual community estimates, not verified real-world unique-person counts; a determined visitor can spoof IDs. This system is deliberately not used for rankings, prizes, or anything security-sensitive.
 
 A player's latest submitted answer for a question is counted. Replaying and changing the answer moves that player's count from the former answer to the new one rather than counting another player.
 
@@ -30,13 +30,13 @@ Do not use only the visible question number as a key. Daily editions can reset n
 
 | Prompt | Stable key |
 |---|---|
-| Hawaiʻi islands, islets, and atolls | `hawaii-islands-islets-atolls` |
-| Waikīkī streets and roads | `waikiki-streets-roads` |
-| Hawaiʻi populated places | `hawaii-populated-places` |
-| Hawaiʻi named waterfalls | `hawaii-named-waterfalls` |
-| Hawaiʻi named summits | `hawaii-named-summits` |
-| Hawaiʻi high schools | `hawaii-high-schools` |
-| Hawaiʻi hiking trails beginning K or M | `hawaii-hiking-trails-k-m` |
+| Hawaiʻi islands, islets, and atolls | `holonoo-hawaii-islands-islets-atolls` |
+| Waikīkī streets and roads | `holonoo-waikiki-streets-roads` |
+| Hawaiʻi populated places | `holonoo-hawaii-populated-places` |
+| Hawaiʻi named waterfalls | `holonoo-hawaii-named-waterfalls` |
+| Hawaiʻi named summits | `holonoo-hawaii-named-summits` |
+| Hawaiʻi high schools | `holonoo-hawaii-high-schools` |
+| Hawaiʻi hiking trails beginning K or M | `holonoo-hawaii-hiking-trails-k-m` |
 
 These are also declared in `COMMUNITY_QUESTION_KEYS` in `index.html`. If an identical prompt returns in a later edition, reuse its stable key. For a materially different prompt, create a new key and add it to that map.
 
