@@ -893,20 +893,20 @@ const runResults=[];
 const COMMUNITY_SUPABASE_URL="https://lybizivlsldjectxhjjw.supabase.co";
 const COMMUNITY_PUBLISHABLE_KEY="sb_publishable_wkjyTLTXyEE_nwMq2xco9g_Zo5xlhjK";
 const COMMUNITY_QUESTION_KEYS=Object.freeze({
- 1:"hawaii-islands-islets-atolls",
- 2:"waikiki-streets-roads",
- 3:"hawaii-populated-places",
- 4:"hawaii-named-waterfalls",
- 5:"hawaii-named-summits",
- 6:"hawaii-high-schools",
- 7:"hawaii-hiking-trails-k-m"
+ 1:"holonoo-hawaii-islands-islets-atolls",
+ 2:"holonoo-waikiki-streets-roads",
+ 3:"holonoo-hawaii-populated-places",
+ 4:"holonoo-hawaii-named-waterfalls",
+ 5:"holonoo-hawaii-named-summits",
+ 6:"holonoo-hawaii-high-schools",
+ 7:"holonoo-hawaii-hiking-trails-k-m"
 });
 const communityPendingWrites=[];
 const communityOwnAnswerByQuestion=new Map();
 let communityPlayerId=null;
 function getCommunityPlayerId(){
  if(communityPlayerId)return communityPlayerId;
- const storageKey="holonoo_community_player_v1";
+ const storageKey="808dailygames_community_player_v1";
  try{
   const saved=localStorage.getItem(storageKey);
   if(saved&&/^[0-9a-f-]{36}$/i.test(saved)){communityPlayerId=saved;return saved;}
