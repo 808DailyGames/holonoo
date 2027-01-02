@@ -36,6 +36,10 @@ The goal is to build answer banks from clear, auditable sources, with explicit i
 
 **Build priority:** Very high.
 
+### Draft answer data created
+
+A first-pass, **unpublished** State Parks system answer file now exists at [`docs/drafts/state-parks-answer-bank.json`](drafts/state-parks-answer-bank.json). It has 52 source-listed units across Oʻahu, Kauaʻi, Hawaiʻi Island, Maui, and Molokaʻi. It deliberately contains no aliases, points, or rarity tiers yet; those need human review, exact orthography checking, and a duplicate/ambiguity pass.
+
 ### 2. Hawaiʻi State Parks system sites
 
 **Draft prompt:** “Name one site in the Hawaiʻi State Parks system.”
