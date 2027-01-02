@@ -215,6 +215,61 @@ The State GIS Infrastructure service also lists layers for state parks, county p
 - [Hawaiʻi State GIS — County Parks layer metadata](https://geodata.hawaii.gov/arcgis/rest/services/Infrastructure/MapServer/30)
 - [Hawaiʻi State Parks — About Our Parks](https://dlnr.hawaii.gov/dsp/parks/about-our-%20parks/)
 
+
+## Research progress update — January 2, 2027
+
+Four unpublished candidate banks have now been created in `docs/drafts/`. A separate State Parks bank created earlier remains in this research layer. **None of these records have been added to live gameplay.**
+
+### Current candidate bank inventory
+
+| Proposed category | Candidate records | Current status |
+|---|---:|---|
+| Ahupuaʻa | 690 | Secondary-index transcription candidates; State GIS feature IDs and moku still need authoritative matching |
+| Hawaiʻi State Parks system sites | 52 | Transcribed from five DLNR island directories; exact spelling and site eligibility need review |
+| 2020 Census CDPs, N–Z | 61 | Census-listed names; island/county metadata cross-checked against the State Data Book |
+| Streams and rivers | 296 | HSA perennial-stream name candidates; partial transcription, HSA codes still need matching |
+| Named tributaries | 186 | HSA Table 6 tributary candidates with parent stream labels; codes and spellings need matching |
+| **Total draft records** | **1,285** | Not 1,285 approved or unique gameplay answers |
+
+### Draft data files
+
+- [Ahupuaʻa candidate bank](drafts/ahupuaa-answer-bank.json) — 690 transcription candidates grouped by island.
+- [State Parks system sites](drafts/state-parks-answer-bank.json) — 52 DLNR-listed sites.
+- [2020 CDPs (N–Z)](drafts/cdp-later-alphabet-2020.json) — 61 Census-designated places; official 2020 Census names are preserved.
+- [Streams, rivers, and tributaries](drafts/streams-rivers-tributaries-hsa.json) — 296 main-stream candidates plus 186 tributary candidates, separated by kind.
+
+### Important completeness and quality notes
+
+**Ahupuaʻa:** The secondary index claims 698 named divisions, while the current file contains 690 candidate records transcribed from its island-grouped index. This is not a 698-feature export from the State GIS service. The current entries do not yet have State GIS object IDs or verified moku assignments. Numeric/grouped labels and repeated names require review. The State layer's metadata documents July 2026 east Oʻahu corrections and warns that the historic mapped boundaries are not survey-grade or legal boundaries.
+
+**State Parks:** The 52 preliminary entries span Oʻahu (20), Kauaʻi (9), Hawaiʻi Island (14), Maui (8), and Molokaʻi (1). The file has no aliases, rarity values, or points.
+
+**CDPs:** The 61 entries are limited to names from the 2020 Census CDP file and later alphabet (N–Z). Island counts are Hawaiʻi Island (20), Oʻahu (22), Maui (9), Kauaʻi (9), and Molokaʻi (1). County labels use the island/county relationship; Molokaʻi is in Maui County. The two different 2020 CDPs named Waimea are qualified by island. No neighborhoods or informal communities have been appended.
+
+**Streams:** The 1990 Hawaiʻi Stream Assessment identifies 376 perennial streams: Kauaʻi (61), Oʻahu (57), Molokaʻi (36), Maui (90), and Hawaiʻi Island (132). The current JSON includes 296 main-stream candidates, so it is a substantial but incomplete transcription of the official perennial inventory. It also includes 186 tributary candidates from the report's separate Table 6. These are separate record types and should not all be treated as equivalent stream mouths without a gameplay eligibility decision. The report states that older stream names/spellings may contain errors or omissions and that it did not use Hawaiian diacritics. A later DAR streams layer is described as current through March 2008 and includes perennial/non-perennial stream segments and tributary names; a count of its polyline segments is not a count of unique named watercourses.
+
+### Source links and citations for review
+
+- State GIS ahupuaʻa layer: https://geodata.hawaii.gov/arcgis/rest/services/HistoricCultural/MapServer/1
+- Secondary ahupuaʻa index: https://www.bigalohaguide.com/ahupuaa
+- DLNR State Parks directories: https://dlnr.hawaii.gov/dsp/parks/
+- Census 2020 CDP table: https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html
+- State Data Book island/CDP table (2020 CDP geography): https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf
+- HSA Report R84 (December 1990): https://files.hawaii.gov/dlnr/ld/CCH-LD-01/exhibits-allparties/Exhibit%20Y-45_Report%20--%20Hawaii%20Stream%20Assessment%20%28Dec.%201990%29.pdf
+- DAR Survey Data and coding explainer: https://dlnr.hawaii.gov/dar/habitat/about-streams/survey-data/
+- State GIS DAR streams layer (data current as of March 2008 per layer metadata): https://geodata.hawaii.gov/arcgis/rest/services/FreshWater/MapServer/1
+
+### Next validation work before gameplay approval
+
+1. Join all 690 ahupuaʻa candidates to State GIS feature records; assign object IDs, moku, and mokupuni, and resolve missing/grouped/duplicate names.
+2. Review the 52 State Parks entries against the current DLNR pages and decide whether standalone historic sites, piers, and waysides all belong in one prompt.
+3. Add Census GEOIDs and population data to the 61 CDPs, then choose letter/range subsets that create good rarity distributions.
+4. Match the 296 main-stream candidates to HSA codes and fill the remaining gaps toward the 376 perennial inventory. Review the 186 tributaries independently.
+5. Retrieve a complete unique-name export of the DAR layer, deduplicate by watercourse identity, and classify intermittent/perennial status. Do not treat segment rows as separate answers.
+6. Review spelling, diacritics, duplicate-name handling, and island qualifiers before assigning aliases or rarity tiers.
+
+**Production guardrail:** these drafts are documentation-only. Do not append them to `BANKS` in `index.html`, and do not assign rarity tiers, until the user reviews and approves a proposed round.
+
 ## Recommended build order
 
 1. **Ahupuaʻa:** a strong cultural/geographic category with a statewide GIS layer and a recent 2026 update. Carefully preserve island/moku tags and metadata cautions.
