@@ -227,16 +227,16 @@ Four unpublished candidate banks have now been created in `docs/drafts/`. A sepa
 | Ahupuaʻa | 690 | Secondary-index transcription candidates; State GIS feature IDs and moku still need authoritative matching |
 | Hawaiʻi State Parks system sites | 52 | Transcribed from five DLNR island directories; exact spelling and site eligibility need review |
 | 2020 Census CDPs, N–Z | 61 | Census-listed names; island/county metadata cross-checked against the State Data Book |
-| Streams and rivers | 296 | HSA perennial-stream name candidates; partial transcription, HSA codes still need matching |
-| Named tributaries | 186 | HSA Table 6 tributary candidates with parent stream labels; codes and spellings need matching |
-| **Total draft records** | **1,285** | Not 1,285 approved or unique gameplay answers |
+| Streams and rivers | 373 | HSA main-stream candidates; 323 are now tied to a Table 5 code/name/quadrangle row, 50 remain uncoded candidates |
+| Named tributaries | 186 | HSA Table 6 candidates with parent-stream labels; tributaries remain a separate answer type |
+| **Total draft records** | **1,362** | Candidate records, not 1,362 approved or unique gameplay answers |
 
 ### Draft data files
 
 - [Ahupuaʻa candidate bank](drafts/ahupuaa-answer-bank.json) — 690 transcription candidates grouped by island.
 - [State Parks system sites](drafts/state-parks-answer-bank.json) — 52 DLNR-listed sites.
 - [2020 CDPs (N–Z)](drafts/cdp-later-alphabet-2020.json) — 61 Census-designated places; official 2020 Census names are preserved.
-- [Streams, rivers, and tributaries](drafts/streams-rivers-tributaries-hsa.json) — 296 main-stream candidates plus 186 tributary candidates, separated by kind.
+- [Streams, rivers, and tributaries](drafts/streams-rivers-tributaries-hsa.json) — 373 main-stream candidates (323 HSA Table 5-linked) plus 186 tributary candidates, separated by kind.
 
 ### Important completeness and quality notes
 
@@ -246,7 +246,7 @@ Four unpublished candidate banks have now been created in `docs/drafts/`. A sepa
 
 **CDPs:** The 61 entries are limited to names from the 2020 Census CDP file and later alphabet (N–Z). Island counts are Hawaiʻi Island (20), Oʻahu (22), Maui (9), Kauaʻi (9), and Molokaʻi (1). County labels use the island/county relationship; Molokaʻi is in Maui County. The two different 2020 CDPs named Waimea are qualified by island. No neighborhoods or informal communities have been appended.
 
-**Streams:** The 1990 Hawaiʻi Stream Assessment identifies 376 perennial streams: Kauaʻi (61), Oʻahu (57), Molokaʻi (36), Maui (90), and Hawaiʻi Island (132). The current JSON includes 296 main-stream candidates, so it is a substantial but incomplete transcription of the official perennial inventory. It also includes 186 tributary candidates from the report's separate Table 6. These are separate record types and should not all be treated as equivalent stream mouths without a gameplay eligibility decision. The report states that older stream names/spellings may contain errors or omissions and that it did not use Hawaiian diacritics. A later DAR streams layer is described as current through March 2008 and includes perennial/non-perennial stream segments and tributary names; a count of its polyline segments is not a count of unique named watercourses.
+**Streams:** The 1990 Hawaiʻi Stream Assessment identifies 376 perennial streams: Kauaʻi (61), Oʻahu (57), Molokaʻi (36), Maui (90), and Hawaiʻi Island (132). The current JSON includes 373 main-stream candidate records, of which 323 are directly tied to a Table 5 code/name/quadrangle row and 50 remain uncoded candidates. This is not an exact reconciliation to the 376 perennial-stream inventory: its candidate count by island is Kauaʻi (58), Oʻahu (55), Molokaʻi (32), Maui (94), and Hawaiʻi Island (134), which differs from the assessment's inventory totals. Two or more entries may refer to the same named watercourse or may use old/variant spellings. The file also includes 186 tributary candidates from separate Table 6; these are not equivalent to stream mouths. These are separate record types and should not all be treated as equivalent stream mouths without a gameplay eligibility decision. The report states that older stream names/spellings may contain errors or omissions and that it did not use Hawaiian diacritics. A later DAR streams layer is described as current through March 2008 and includes perennial/non-perennial stream segments and tributary names; a count of its polyline segments is not a count of unique named watercourses.
 
 ### Source links and citations for review
 
@@ -264,7 +264,7 @@ Four unpublished candidate banks have now been created in `docs/drafts/`. A sepa
 1. Join all 690 ahupuaʻa candidates to State GIS feature records; assign object IDs, moku, and mokupuni, and resolve missing/grouped/duplicate names.
 2. Review the 52 State Parks entries against the current DLNR pages and decide whether standalone historic sites, piers, and waysides all belong in one prompt.
 3. Add Census GEOIDs and population data to the 61 CDPs, then choose letter/range subsets that create good rarity distributions.
-4. Match the 296 main-stream candidates to HSA codes and fill the remaining gaps toward the 376 perennial inventory. Review the 186 tributaries independently.
+4. Reconcile the 373 main-stream candidates against all 376 HSA Table 5 records. There are currently 323 Table 5-linked entries and 50 uncoded candidates; compare by island, code, name, and quadrangle. Review the 186 tributaries from Table 6 independently.
 5. Retrieve a complete unique-name export of the DAR layer, deduplicate by watercourse identity, and classify intermittent/perennial status. Do not treat segment rows as separate answers.
 6. Review spelling, diacritics, duplicate-name handling, and island qualifiers before assigning aliases or rarity tiers.
 
