@@ -19,11 +19,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-002",
@@ -34,11 +35,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-003",
@@ -48,12 +50,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-004",
@@ -64,11 +67,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-005",
@@ -79,11 +83,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-006",
@@ -94,11 +99,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-007",
@@ -109,11 +115,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-008",
@@ -124,11 +131,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-009",
@@ -138,12 +146,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-010",
@@ -154,11 +163,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-011",
@@ -169,11 +179,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-012",
@@ -184,11 +195,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-013",
@@ -199,11 +211,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-014",
@@ -214,11 +227,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-015",
@@ -229,11 +243,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-016",
@@ -243,12 +258,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-017",
@@ -259,11 +275,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-018",
@@ -274,11 +291,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-019",
@@ -289,11 +307,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-020",
@@ -304,11 +323,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-021",
@@ -319,11 +339,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-022",
@@ -334,11 +355,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-023",
@@ -349,11 +371,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-024",
@@ -363,12 +386,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Oʻahu",
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-025",
@@ -379,11 +403,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-026",
@@ -393,12 +418,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-027",
@@ -409,11 +435,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-028",
@@ -424,11 +451,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-029",
@@ -438,12 +466,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-030",
@@ -453,12 +482,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": "Oʻahu",
-      "county": null,
+      "island": "Hawaiʻi Island",
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-031",
@@ -468,12 +498,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Molokaʻi",
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-032",
@@ -484,11 +515,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-033",
@@ -499,11 +531,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-034",
@@ -514,11 +547,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-035",
@@ -529,11 +563,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-036",
@@ -544,11 +579,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-037",
@@ -559,11 +595,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-038",
@@ -574,11 +611,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-039",
@@ -589,11 +627,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-040",
@@ -604,11 +643,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-041",
@@ -618,12 +658,13 @@
       "source_name": "U.S. Census Bureau TIGERweb — Census 2020 CDPs",
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
-      "island": null,
-      "county": null,
+      "island": "Oʻahu",
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-042",
@@ -634,11 +675,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-043",
@@ -649,11 +691,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-044",
@@ -664,11 +707,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-045",
@@ -679,11 +723,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-046",
@@ -694,11 +739,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-047",
@@ -709,11 +755,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Maui",
-      "county": null,
+      "county": "Maui County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-048",
@@ -724,11 +771,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-049",
@@ -739,11 +787,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-050",
@@ -754,11 +803,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-051",
@@ -769,11 +819,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-052",
@@ -784,11 +835,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-053",
@@ -799,11 +851,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-054",
@@ -814,11 +867,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Kauaʻi",
-      "county": null,
+      "county": "Kauai County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-055",
@@ -829,11 +883,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Hawaiʻi Island",
-      "county": null,
+      "county": "Hawaii County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-056",
@@ -844,11 +899,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-057",
@@ -859,11 +915,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-058",
@@ -874,11 +931,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-059",
@@ -889,11 +947,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-060",
@@ -904,11 +963,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     },
     {
       "id": "cdp-2020-061",
@@ -919,11 +979,12 @@
       "source_url": "https://tigerweb.geo.census.gov/tigerwebmain/Files/tab20/tigerweb_tab20_cdp_2020_hi.html",
       "source_vintage": 2020,
       "island": "Oʻahu",
-      "county": null,
+      "county": "Honolulu County",
       "geoid": null,
-      "verification_status": "census_table_candidate_island_tag_needs_review",
+      "verification_status": "2020_census_name_and_island_cross_checked",
       "points": null,
-      "tier": null
+      "tier": null,
+      "island_county_source_url": "https://files.hawaii.gov/dbedt/economic/archive/databook/db2024/section01.pdf"
     }
   ],
   "review_notes": [
@@ -932,5 +993,8 @@
     "Several island assignments are based on known Census county groupings and need row-level confirmation from the source table; county and GEOID fields are intentionally left null.",
     "The final bank should use actual 2020 Census table rows only; don't append neighborhoods or unincorporated communities from general knowledge.",
     "No aliases, points, or rarity tiers assigned."
+  ],
+  "notes": [
+    "Island labels were cross-checked against the State of Hawaiʻi Data Book 2024 Table 1.12, which presents 2020 CDPs by island. County labels are mapped from the island/county geography; Ualapue is on Molokaʻi in Maui County."
   ]
 }
